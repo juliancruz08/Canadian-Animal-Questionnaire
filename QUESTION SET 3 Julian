@@ -1,1 +1,20 @@
+import random
+def ask_favourite_question(question_text, weighted_options):
+  "The following function is here to shuffle the high point answers and return the earned points"
+  shuffled = weighted_options.copy()
+  random.shuffle(shuffled)
+
+while True:
+  print(f"\n{question_text}')
+  for i, (option_text, _) in enumerate(shuffled, start=1):
+    print(f" {i}. {option_text}")
+
+  choice = input(f"Enter a number (1-{len(shuffled)}): ").strip()
+  if choice.isdigit():
+    choice_num = int(choice)
+    if 1 <= choice_num <= len(shuffled):
+      return shuffled[choice_num - 1][1]
+  print(f"Invalid input, Please enter a number between 1 and {len(shuffled)}.")
+
+
 
