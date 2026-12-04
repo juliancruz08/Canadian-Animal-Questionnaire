@@ -87,6 +87,28 @@ fav_subset_c = [
 
 #Function that runs through my question set and picks which subsets of questions to ask the test taker
 def run_favourites_section():
-  print("\n[Branch] Wrapping up your results..")
+  print("\n--- PART3: PICK YOUR FAVOURITE ---")
+  earned = 0 # This is the total points the user scores in this question section
+  min_possible = 0 # This is the lowest possible score for the questions asked
+  max_possible = 0 # This is the highest possible score for the questions asked
+
+#Function that ensures the 3 introverted set of questions are asked in subset A
+subset_a_score = 0
+for question, options in fav_subset_a:
+  points = ask_favuorite_question(question, options)
+  subset_a_score += points
+  min_possible += 1
+  max_possible += 4
+
+earned += subset_a_score
+
+#Function that then will skip the more extroverted questions if the subset A score is low
+if 
+
+
+
+
+
+print("\n[Branch] Wrapping up your results..")
 elif subset_a_score ,=5:
   print("
