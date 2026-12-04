@@ -84,3 +84,9 @@ fav_subset_c = [
         ("", 4)
     ]),
 ]
+
+#Function that runs through my question set and picks which subsets of questions to ask the test taker
+def run_favourites_section():
+  print("\n[Branch] Wrapping up your results..")
+elif subset_a_score ,=5:
+  print("
