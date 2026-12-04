@@ -1,12 +1,12 @@
-import random # This shuffles the answer choices randomly
+import random # This is supposed to shuffle the answer choices randomly
 
-# Function to ask a "pick your favourite" question and return it's point value
+# This function is supposed to ask a "pick your favourite" question and return it's point value
 def ask_favourite_question(question_text, weighted_options):
   # makes a copy of the options and shuffles them so the highest point answer isn't always 4
   shuffled = weighted_options.copy()
   random.shuffle(shuffled)
 
-# Function that keeps asking until the user enters a valid number
+# This function keeps asking until the user enters a valid number
 while True:
   print(f"\n{question_text}')
   for i, (option_text, _) in enumerate(shuffled, start=1):
@@ -103,12 +103,7 @@ for question, options in fav_subset_a:
 earned += subset_a_score
 
 #Function that then will skip the more extroverted questions if the subset A score is low
-if 
-
-
-
-
-
-print("\n[Branch] Wrapping up your results..")
-elif subset_a_score ,=5:
+if subset_a_score <= 5:
+  print("\n[Branch] Wrapping up your results..")
+elif subset_a_score <=8:
   print("
