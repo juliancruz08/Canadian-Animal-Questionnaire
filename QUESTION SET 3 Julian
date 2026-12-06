@@ -8,7 +8,7 @@ def ask_favourite_question(question_text, weighted_options):
 
   # This function keeps asking until the user enters a valid number
   while True:
-    print(f"\n{question_text}')
+    print(f"\n{question_text}")
     for i, (option_text, _) in enumerate(shuffled, start=1):
       print(f" {i}. {option_text}")
   
@@ -26,13 +26,15 @@ fav_subset_a = [
     ("", 2),
     ("", 3),
     ("", 4)
+  ]),
 
   ("", [
       ("", 1),
       ("", 2),
       ("", 3),
       ("", 4)
-  
+    ]),
+
   ("", [
       ("", 1),
       ("", 2),
@@ -47,7 +49,7 @@ fav_subset_b = [
     ("", 2),
     ("", 3),
     ("", 4)
-    ]),
+  ]),
 
   ("", [
         ("", 1),
@@ -69,14 +71,15 @@ fav_subset_c = [
     ("", 2),
     ("", 3),
     ("", 4)
-    ]),
+  ]),
 
   ("", [
         ("", 1),
         ("", 2),
         ("", 3),
         ("", 4)
-    
+      ]),
+
     ("", [
         ("", 1),
         ("", 2),
