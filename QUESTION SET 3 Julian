@@ -92,18 +92,29 @@ def run_favourites_section():
   min_possible = 0 # This is the lowest possible score for the questions asked
   max_possible = 0 # This is the highest possible score for the questions asked
 
-#Function that ensures the 3 introverted set of questions are asked in subset A
-subset_a_score = 0
-for question, options in fav_subset_a:
-  points = ask_favuorite_question(question, options)
-  subset_a_score += points
-  min_possible += 1
-  max_possible += 4
+  #Function that ensures the 3 introverted set of questions are asked in subset A
+  subset_a_score = 0
+  for question, options in fav_subset_a:
+    points = ask_favuorite_question(question, options)
+    subset_a_score += points
+    min_possible += 1
+    max_possible += 4
+  
+  earned += subset_a_score
+  
+  #Function that then will skip the more extroverted questions if the subset A score is low
+  if subset_a_score <= 5:
+    print("\n[Branch] Wrapping up your results..")
+  elif subset_a_score <=8:
+    #For the moderate score code (asks subset B only)
+    for question, options in fav_subset_b:
+      earned += ask_favourite_question(question, options)
+      min_possible += 1
+      max_possible += 4
+  
+  #This should send the section's score totals back to the main program
+  return earned, min_possible, max_possible
 
-earned += subset_a_score
-
-#Function that then will skip the more extroverted questions if the subset A score is low
-if subset_a_score <= 5:
-  print("\n[Branch] Wrapping up your results..")
-elif subset_a_score <=8:
-  print("
+if__name__ == "__main__"
+  score, min_pts, maxpts = run_favourites_section()
+  percent = round(((score - min_pts) /
