@@ -70,6 +70,143 @@ if __name__ == "__main__":
 
 
 # JULIAN SECTION 3
+import random # This is supposed to shuffle the answer choices randomly
 
+# This function is supposed to ask a "pick your favourite" question and return it's point value
+def ask_favourite_question(question_text, weighted_options):
+  # makes a copy of the options and shuffles them so the highest point answer isn't always 4
+  shuffled = weighted_options.copy()
+  random.shuffle(shuffled)
+
+  # This function keeps asking until the user enters a valid number
+  while True:
+    print(f"\n{question_text}")
+    for i, (option_text, _) in enumerate(shuffled, start=1):
+      print(f" {i}. {option_text}")
+  
+    choice = input(f"Enter a number (1-{len(shuffled)}): ").strip()
+    if choice.isdigit():
+      choice_num = int(choice)
+      if 1 <= choice_num <= len(shuffled):
+        return shuffled[choice_num - 1][1]
+    print(f"Invalid input, Please enter a number between 1 and {len(shuffled)}.")
+
+# Questions: 1-4 in order of most introverted to extroverted
+fav_subset_a = [
+  ("Pick your favourite type of weather:", [
+    ("A light drizzle", 1),
+    ("A gentle snowing with no wind", 2),
+    ("A clear summer day with no clouds", 3),
+    ("A dark and heavy thunderstorm", 4)
+  ]),
+
+  ("What would you have for breakfast if you could choose?", [
+    ("Granola and yogurt", 1),
+    ("Avocado Toast with fried eggs", 2),
+    ("A stacked breakfast burrito", 3),
+    ("A full plate of pancakes, bacon, and hashbrowns", 4)
+  ]),
+
+  ("Which café drink do you like the most?", [
+    ("A warm herbal tea", 1),
+    ("Matcha latte", 2),
+    ("Iced caramel macchiato", 3),
+    ("Double espresso or a cold brew", 4)
+  ]),
+]
+
+fav_subset_b = [
+  ("Which type of landscape do you like the most?", [
+    ("A silent misty forest", 1),
+    ("A snowy alpine ridge", 2),
+    ("A winding river valley", 3),
+    ("Crashing waves on a rocky beach", 4)
+  ]),
+
+  ("What types of games do you like the most?", [
+    ("A calm singleplayer game (Minecraft, Animal Crossing, etc.)", 1),
+    ("A strategy/puzzle game (Chess, Guess who)", 2),
+    ("A social group game (Mario Kart/Mario Party)", 3),
+    ("A competitive fast paced game (Soccer, Fortnite)", 4)
+  ]),
+
+  ("Which of these options would be your ideal outdoor activity?", [
+    ("Kayaking on a clear lake", 1),
+    ("Birdwatching or Photography", 2),
+    ("Mountain biking", 3),
+    ("Wake surfing or whitewater rafting", 4)
+  ]),
+]
+
+fav_subset_c = [
+  ("Which of these places would you go to study?", [
+    ("Your own bedroom", 1),
+    ("The campus library", 2),
+    ("A busy Starbucks", 3),
+    ("A friend’s house", 4)
+  ]),
+
+  ("What does your ideal Saturday night look like?", [
+    ("Cozied up in your bed with a movie", 1),
+    ("A late-night drive or walk", 2),
+    ("A board/video game with your friends", 3),
+    ("A live concert or a house party", 4)
+  ]),
+
+  ("What’s your ideal role in a group project?", [
+    ("Researcher – immediately jumping into the assignment and researching the foundation of the project", 1),
+    ("Builder – takes the foundation and creates the framework for the assignment, like a fully formatted slideshow for example", 2),
+    ("Problem solver – fixes any issues or mistakes in the writing", 3),
+    ("Speaker – the leading voice in any presentation", 4)
+  ]),
+
+("What’s your ideal vacation?", [
+    ("A lakeside cabin and no planned activities aside from relaxing", 1),
+    ("A history trip full of monuments and museums", 2),
+    ("A scenic road trip with fun activities at each stop", 3),
+    ("A full-blown adventure backpacking with friends in a foreign country", 4)
+  ]),
+]
+
+#Function that runs through my question set and picks which subsets of questions to ask the test taker
+def run_favourites_section():
+  print("\n--- PART3: PICK YOUR FAVOURITE ---")
+  earned = 0 # This is the total points the user scores in this question section
+  min_possible = 0 # This is the lowest possible score for the questions asked
+  max_possible = 0 # This is the highest possible score for the questions asked
+
+  #Function that ensures the 3 introverted set of questions are asked in subset A
+  subset_a_score = 0
+  for question, options in fav_subset_a:
+    points = ask_favourite_question(question, options)
+    subset_a_score += points
+    min_possible += 1
+    max_possible += 4
+  
+  earned += subset_a_score
+  
+  #Function that then will skip the more extroverted questions if the subset A score is low
+  if subset_a_score <= 5:
+    print("\n[Branch] Wrapping up your results..")
+  elif subset_a_score <=8:
+    #For the moderate score code (asks subset B only)
+    for question, options in fav_subset_b:
+      earned += ask_favourite_question(question, options)
+      min_possible += 1
+      max_possible += 4
+  else:
+      for question, options in fav_subset_b + fav_subset_c:
+        earned += ask_favourite_question(question, options)
+        min_possible += 1
+        max_possible += 4
+  
+  #This should send the section's score totals back to the main program
+  return earned, min_possible, max_possible
+
+#This is an independent tester function, and if it's correct it should be able to test my sections code independently if another area outside my section is broken
+if __name__ == "__main__":
+  score, min_pts, max_pts = run_favourites_section()
+  percent = round(((score - min_pts) / (max_pts - min_pts)) * 100, 1)
+  print(f"\nSection Test Result: {score}/{max_pts} pts ({percent}%)")
 
 #SU SECTION 4
