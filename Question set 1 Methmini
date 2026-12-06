@@ -22,51 +22,45 @@ def run_true_false_section():
     extroverted = 0
     questions_asked = 3 # so it always asks the first 3 questions
 
-introverted += get_points("1. Your average day is planned from the start.")
-introverted += get_points("2. You prefer sticking to the same meal at a restaurant.")
-introverted += get_points("3. You would take a paved path over an unmarked trail.")
-# Function to calculate points
+    introverted += get_points("1. Your average day is planned from the start.", True)
+    introverted += get_points("2. You prefer sticking to the same meal at a restaurant.", True)
+    introverted += get_points("3. You would take a paved path over an unmarked trail.", True)
 
-def get_points(question):
-    print(question)
-    answer = input("Enter True or False: ").lower()
-
-    if answer == "true":
-        return 2
-    elif answer == "false":
-        return 1
+    if introverted <= 3:
+        print("\nSkipping ahead to the next section...")
+    elif introverted == 4:
+        questions_asked += 3
+        moderately_social += get_points("4. You enjoy exploring and camping in remote wilderness.")
+        moderately_social += get_points("5. You would rather spend a weekend indoors.", True)
+        moderately_social += get_points("6. You enjoy competition and winning is important to you.")
     else:
-        print("Invalid answer. Please enter True or False.")
-        return get_points(question)
+        questions_asked += 7
+        moderately_social += get_points("4. You enjoy exploring and camping in remote wilderness.")
+        moderately_social += get_points("5. You would rather spend a weekend indoors.")
+        moderately_social += get_points("6. You enjoy competition and winning is important to you.")
+
+        extroverted += get_points("7. You always say what is on your mind.")
+        extroverted += get_points("8. You are usually the one who plans meetups.")
+        extroverted += get_points("9. You say yes to spontaneous meetups.")
+        extroverted += get_points("10. Social events leave you feeling energized.")
 
 
-
-moderately_social += get_points("4. You enjoy exploring and camping in remote wilderness.")
-moderately_social += get_points("5. You would rather spend a weekend indoors.")
-moderately_social += get_points("6. You enjoy competition and winning is important to you.")
-
-
-extroverted += get_points("7. You always say what is on your mind.")
-extroverted += get_points("8. You are usually the one who plans meetups.")
-extroverted += get_points("9. You say yes to spontaneous meetups.")
-extroverted += get_points("10. Social events leave you feeling energized.")
-
-
-# Calculate total points
+# Function to calculate total points and the normalized percentage (0-100%)
 total_points = introverted + moderately_social + extroverted
+minimum_points = questions_asked
+maximum_points = questions_asked * 2
+percentage = ((total_points - minimum_points) / (maximum_points - minimum_points)) * 100
 
-# Maximum possible points
-maximum_points = 20
-
-# Convert total points into a percentage
-percentage = (total_points / maximum_points) * 100
-
-print("\n--- FINAL RESULTS ---")
-
+print("\n--- FINAL RESULTS FOR SECTION 1#---")
 print("Introverted Points:", introverted)
 print("Moderately Social Points:", moderately_social)
 print("Extroverted Points:", extroverted)
-
 print("Total Points:", total_points, "/", maximum_points)
 print("Overall Percentage:", round(percentage, 2), "%")
+
+return total_points, minimum_points, maximum_points
+
+# Independant test block for incase another groupmates section is broken
+if __name__ == "__main__":
+    run_true_false_section()
 
