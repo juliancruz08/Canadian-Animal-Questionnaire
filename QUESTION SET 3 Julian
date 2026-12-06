@@ -36,56 +36,63 @@ fav_subset_a = [
   ]),
 
   ("Which café drink do you like the most?", [
-      ("", 1),
-      ("", 2),
-      ("", 3),
-      ("", 4)
-    ]),
+    ("A warm herbal tea", 1),
+    ("Matcha latte", 2),
+    ("Iced caramel macchiato", 3),
+    ("Double espresso or a cold brew", 4)
+  ]),
 ]
 
 fav_subset_b = [
-  ("", [
-    ("", 1),
-    ("", 2),
-    ("", 3),
-    ("", 4)
+  ("Which type of landscape do you like the most?", [
+    ("A silent misty forest", 1),
+    ("A snowy alpine ridge", 2),
+    ("A winding river valley", 3),
+    ("Crashing waves on a rocky beach", 4)
   ]),
 
-  ("", [
-        ("", 1),
-        ("", 2),
-        ("", 3),
-        ("", 4)
+  ("What types of games do you like the most?", [
+    ("A calm singleplayer game (Minecraft, Animal Crossing, etc.)", 1),
+    ("A strategy/puzzle game (Chess, Guess who)", 2),
+    ("A social group game (Mario Kart/Mario Party)", 3),
+    ("A competitive fast paced game (Soccer, Fortnite)", 4)
     
-    ("", [
-        ("", 1),
-        ("", 2),
-        ("", 3),
-        ("", 4)
-    ]),
+  ("Which of these options would be your ideal outdoor activity?", [
+    ("Kayaking on a clear lake", 1),
+    ("Birdwatching or Photography", 2),
+    ("Mountain biking", 3),
+    ("Wake surfing or whitewater rafting", 4)
+  ]),
 ]
 
 fav_subset_c = [
-  ("", [
-    ("", 1),
-    ("", 2),
-    ("", 3),
-    ("", 4)
+  ("Which of these places would you go to study?", [
+    ("Your own bedroom", 1),
+    ("The campus library", 2),
+    ("A busy Starbucks", 3),
+    ("A friend’s house", 4)
   ]),
 
-  ("", [
-        ("", 1),
-        ("", 2),
-        ("", 3),
-        ("", 4)
-      ]),
+  ("What does your ideal Saturday night look like?", [
+    ("Cozied up in your bed with a movie", 1),
+    ("A late-night drive or walk", 2),
+    ("A board/video game with your friends", 3),
+    ("A live concert or a house party", 4)
+  ]),
 
-    ("", [
-        ("", 1),
-        ("", 2),
-        ("", 3),
-        ("", 4)
-    ]),
+  ("What’s your ideal role in a group project?", [
+    ("Researcher – immediately jumping into the assignment and researching the foundation of the project", 1),
+    ("Builder – takes the foundation and creates the framework for the assignment, like a fully formatted slideshow for example", 2),
+    ("Problem solver – fixes any issues or mistakes in the writing", 3),
+    ("Speaker – the leading voice in any presentation", 4)
+  ]),
+
+("What’s your ideal vacation?", [
+    ("A lakeside cabin and no planned activities aside from relaxing", 1),
+    ("A history trip full of monuments and museums", 2),
+    ("A scenic road trip with fun activities at each stop", 3),
+    ("A full-blown adventure backpacking with friends in a foreign country", 4)
+  ]),
 ]
 
 #Function that runs through my question set and picks which subsets of questions to ask the test taker
