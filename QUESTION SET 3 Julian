@@ -6,18 +6,18 @@ def ask_favourite_question(question_text, weighted_options):
   shuffled = weighted_options.copy()
   random.shuffle(shuffled)
 
-# This function keeps asking until the user enters a valid number
-while True:
-  print(f"\n{question_text}')
-  for i, (option_text, _) in enumerate(shuffled, start=1):
-    print(f" {i}. {option_text}")
-
-  choice = input(f"Enter a number (1-{len(shuffled)}): ").strip()
-  if choice.isdigit():
-    choice_num = int(choice)
-    if 1 <= choice_num <= len(shuffled):
-      return shuffled[choice_num - 1][1]
-  print(f"Invalid input, Please enter a number between 1 and {len(shuffled)}.")
+  # This function keeps asking until the user enters a valid number
+  while True:
+    print(f"\n{question_text}')
+    for i, (option_text, _) in enumerate(shuffled, start=1):
+      print(f" {i}. {option_text}")
+  
+    choice = input(f"Enter a number (1-{len(shuffled)}): ").strip()
+    if choice.isdigit():
+      choice_num = int(choice)
+      if 1 <= choice_num <= len(shuffled):
+        return shuffled[choice_num - 1][1]
+    print(f"Invalid input, Please enter a number between 1 and {len(shuffled)}.")
 
 # Questions: 1-4 in order of most introverted to extroverted
 fav_subset_a = [
@@ -120,7 +120,7 @@ def run_favourites_section():
   #This should send the section's score totals back to the main program
   return earned, min_possible, max_possible
 
-if__name__ == "__main__"
-  score, min_pts, maxpts = run_favourites_section()
-  percent = round(((score - min_pts) / (mac_pts - min_pts)) * 100, 1)
+if __name__ == "__main__":
+  score, min_pts, max_pts = run_favourites_section()
+  percent = round(((score - min_pts) / (max_pts - min_pts)) * 100, 1)
   print(f"\nSection Test Result: {score}/{max_pts} pts ({percent}%)")
