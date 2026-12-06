@@ -21,21 +21,21 @@ def ask_favourite_question(question_text, weighted_options):
 
 # Questions: 1-4 in order of most introverted to extroverted
 fav_subset_a = [
-  ("", [
-    ("", 1),
-    ("", 2),
-    ("", 3),
-    ("", 4)
+  ("Pick your favourite type of weather:", [
+    ("A light drizzle", 1),
+    ("A gentle snowing with no wind", 2),
+    ("A clear summer day with no clouds", 3),
+    ("A dark and heavy thunderstorm", 4)
   ]),
 
-  ("", [
-      ("", 1),
-      ("", 2),
-      ("", 3),
-      ("", 4)
-    ]),
+  ("What would you have for breakfast if you could choose?", [
+    ("Granola and yogurt", 1),
+    ("Avocado Toast with fried eggs", 2),
+    ("A stacked breakfast burrito", 3),
+    ("A full plate of pancakes, bacon, and hashbrowns", 4)
+  ]),
 
-  ("", [
+  ("Which café drink do you like the most?", [
       ("", 1),
       ("", 2),
       ("", 3),
