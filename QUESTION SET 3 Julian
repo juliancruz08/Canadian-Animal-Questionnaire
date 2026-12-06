@@ -56,7 +56,8 @@ fav_subset_b = [
     ("A strategy/puzzle game (Chess, Guess who)", 2),
     ("A social group game (Mario Kart/Mario Party)", 3),
     ("A competitive fast paced game (Soccer, Fortnite)", 4)
-    
+  ]),
+
   ("Which of these options would be your ideal outdoor activity?", [
     ("Kayaking on a clear lake", 1),
     ("Birdwatching or Photography", 2),
