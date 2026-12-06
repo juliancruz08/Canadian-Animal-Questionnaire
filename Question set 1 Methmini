@@ -14,7 +14,7 @@ def run_true_false_section():
     print("WELCOME TO THE ANIMAL PERSONALITY TEST!!")
     print("FIGURE OUT WHICH ANIMAL SUITS YOU THE BEST?")
     print("------------------------------------------------------")
-    print("Trurth or False Questions")
+    print("Truth or False Questions")
     print("------------------------------------------------------")
 
     introverted = 0
@@ -45,20 +45,20 @@ def run_true_false_section():
         extroverted += get_points("10. Social events leave you feeling energized.")
 
 
-# Function to calculate total points and the normalized percentage (0-100%)
-total_points = introverted + moderately_social + extroverted
-minimum_points = questions_asked
-maximum_points = questions_asked * 2
-percentage = ((total_points - minimum_points) / (maximum_points - minimum_points)) * 100
-
-print("\n--- FINAL RESULTS FOR SECTION 1#---")
-print("Introverted Points:", introverted)
-print("Moderately Social Points:", moderately_social)
-print("Extroverted Points:", extroverted)
-print("Total Points:", total_points, "/", maximum_points)
-print("Overall Percentage:", round(percentage, 2), "%")
-
-return total_points, minimum_points, maximum_points
+    # Function to calculate total points and the normalized percentage (0-100%)
+    total_points = introverted + moderately_social + extroverted
+    minimum_points = questions_asked
+    maximum_points = questions_asked * 2
+    percentage = ((total_points - minimum_points) / (maximum_points - minimum_points)) * 100
+    
+    print("\n--- FINAL RESULTS FOR SECTION 1---")
+    print("Introverted Points:", introverted)
+    print("Moderately Social Points:", moderately_social)
+    print("Extroverted Points:", extroverted)
+    print("Total Points:", total_points, "/", maximum_points)
+    print("Overall Percentage:", round(percentage, 2), "%")
+    
+    return total_points, minimum_points, maximum_points
 
 # Independant test block for incase another groupmates section is broken
 if __name__ == "__main__":
