@@ -36,7 +36,7 @@ def run_true_false_section():
     else:
         questions_asked += 7
         moderately_social += get_points("4. You enjoy exploring and camping in remote wilderness.")
-        moderately_social += get_points("5. You would rather spend a weekend indoors.")
+        moderately_social += get_points("5. You would rather spend a weekend indoors.", True)
         moderately_social += get_points("6. You enjoy competition and winning is important to you.")
 
         extroverted += get_points("7. You always say what is on your mind.")
