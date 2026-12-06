@@ -1,1 +1,56 @@
+print("WELCOME TO THE ANIMAL PERSONALITY TEST!!")
+print("FIGURE OUT WHICH ANIMAL SUITS YOU THE BEST?")
+print("------------------------------------------------------")
+print("Trurth or False Questions")
+print("------------------------------------------------------")
+
+introverted = 0
+moderately_social = 0
+extroverted = 0
+
+# Function to calculate points
+def get_points(question):
+    print(question)
+    answer = input("Enter True or False: ").lower()
+
+    if answer == "true":
+        return 2
+    elif answer == "false":
+        return 1
+    else:
+        print("Invalid answer. Please enter True or False.")
+        return get_points(question)
+
+introverted += get_points("1. Your average day is planned from the start.")
+introverted += get_points("2. You prefer sticking to the same meal at a restaurant.")
+introverted += get_points("3. You would take a paved path over an unmarked trail.")
+
+moderately_social += get_points("4. You enjoy exploring and camping in remote wilderness.")
+moderately_social += get_points("5. You would rather spend a weekend indoors.")
+moderately_social += get_points("6. You enjoy competition and winning is important to you.")
+
+
+extroverted += get_points("7. You always say what is on your mind.")
+extroverted += get_points("8. You are usually the one who plans meetups.")
+extroverted += get_points("9. You say yes to spontaneous meetups.")
+extroverted += get_points("10. Social events leave you feeling energized.")
+
+
+# Calculate total points
+total_points = introverted + moderately_social + extroverted
+
+# Maximum possible points
+maximum_points = 20
+
+# Convert total points into a percentage
+percentage = (total_points / maximum_points) * 100
+
+print("\n--- FINAL RESULTS ---")
+
+print("Introverted Points:", introverted)
+print("Moderately Social Points:", moderately_social)
+print("Extroverted Points:", extroverted)
+
+print("Total Points:", total_points, "/", maximum_points)
+print("Overall Percentage:", round(percentage, 2), "%")
 
