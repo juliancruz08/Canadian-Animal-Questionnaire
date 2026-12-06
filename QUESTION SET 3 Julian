@@ -131,6 +131,7 @@ def run_favourites_section():
   #This should send the section's score totals back to the main program
   return earned, min_possible, max_possible
 
+#This is an independent tester function, and if it's correct it should be able to test my sections code independently if another area outside my section is broken
 if __name__ == "__main__":
   score, min_pts, max_pts = run_favourites_section()
   percent = round(((score - min_pts) / (max_pts - min_pts)) * 100, 1)
