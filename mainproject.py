@@ -210,3 +210,46 @@ if __name__ == "__main__":
   print(f"\nSection Test Result: {score}/{max_pts} pts ({percent}%)")
 
 #SU SECTION 4
+
+# Calculation Section
+def calculate_total_score(tf_result, likert_result, favourite_result):
+
+    # Get scores from each section
+
+    tf_score, tf_min, tf_max = tf_result
+
+    likert_score, likert_min, likert_max = likert_result
+
+    favourite_score, favourite_min, favourite_max = favourite_result
+
+    # Calculate total earned points
+    total_score = tf_score + likert_score + favourite_score
+
+    # Calculate minimum and maximum possible points
+    minimum_score = tf_min + likert_min + favourite_min
+
+    maximum_score = tf_max + likert_max + favourite_max
+
+    # Calculate overall percentage
+    percentage = ((total_score - minimum_score)/ (maximum_score - minimum_score)) * 100
+
+    # Display final results
+    print("\n========== FINAL RESULTS ==========")
+
+    print("True or False Score:", tf_score)
+    print("Likert Scale Score:", likert_score)
+    print("Favourite Score:", favourite_score)
+
+    print("-----------------------------------")
+
+    print("Total Score:", total_score)
+    print("Minimum Possible Score:", minimum_score)
+    print("Maximum Possible Score:", maximum_score)
+
+    print("Overall Percentage:", round(percentage, 2), "%")
+
+    print("===================================")
+
+    return total_score, percentage
+
+
