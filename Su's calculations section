@@ -97,8 +97,11 @@ def calculate_total_score(tf_result, likert_result, favourite_result):
     minimum_score = tf_min + likert_min + favourite_min
     maximum_score = tf_max + likert_max + favourite_max
 
-    # Calculate overall percentage
-    percentage = ((total_score - minimum_score)/ (maximum_score - minimum_score)) * 100
+    # Calculate overall percentage (with zero-division check)
+    if maximum_score == minimum_score:
+        percentage = 0.0
+    else:
+        percentage = ((total_score - minimum_score) / (maximum_score - minimum_score)) * 100
 
     # Display final results
     print("\n========== FINAL RESULTS ==========")
@@ -114,7 +117,20 @@ def calculate_total_score(tf_result, likert_result, favourite_result):
     print("Maximum Possible Score:", maximum_score)
 
     print("Overall Percentage:", round(percentage, 2), "%")
+    print(f"\nYour Canadian Animal: {animal} — {title}")
+    print(flavour_text)
 
     print("===================================")
 
     return total_score, percentage
+
+# Test Block for if groupmates code sections are broken
+if __name__ == "__main__":
+    print("--- TEST 1: LOW SCORE (Beaver) ---")
+    calculate_total_score((3, 3, 6), (3, 3, 12), (4, 3, 12))
+
+    print("\n--- TEST 2: MID SCORE (Canada Lynx / Red Fox) ---")
+    calculate_total_score((9, 6, 12), (15, 6, 24), (16, 6, 24))
+
+    print("\n--- TEST 3: HIGH SCORE (Orca) ---")
+    calculate_total_score((19, 10, 20), (38, 10, 40), (39, 10, 40))
