@@ -37,7 +37,7 @@ def run_likert_section():
          
     if score_A >= 6: 
         print(" Moderately Social Questions Unlocked!")
-        quesstions_asked += 3
+        questions_asked += 3
                
         score_B += ask_question("Heavy course loads and deadlines motivate you rather than stressing you out (A)", "A")
         score_B += ask_question("When something doesn’t go to plan you get frustrated and upset (A)", "A", True)
