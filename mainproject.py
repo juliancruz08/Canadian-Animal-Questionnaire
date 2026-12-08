@@ -278,16 +278,96 @@ if __name__ == "__main__":
   print(f"\nSection Test Result: {score}/{max_pts} pts ({percent}%)")
 
 #SU SECTION 4
+ANIMAL_RESULTS = [
+    (
+        12.5,
+        "Beaver ",
+        "The Builder ",
+        "You’re a very calm and collected person who enjoys routine and carefully planned out decisions. " 
+        "You make sure every aspect of your life is organized. " 
+        "Setbacks and mistakes aren’t a common experience for you because your laser focused plan ensures they never happen! " 
+        "You may not be the most extroverted person, but you’re incredibly reliable and a fantastic friend/peer to work with. "
+    ),
+    (
+        25.0,
+        "Snowy Owl ",
+        "The Observer ",
+        "You’re a thoughtful and very observant person who is always the first to notice the little details people miss. "
+        "You are very calculated and precise in your decisions with an excellent memory. "
+        "In difficult classes, or when complex problems arise you are a lifeline to your peers and your friends. "
+        "Though you may not be incredibly outgoing, you’re always the voice of reason whenever advice is needed. "
+    ),
+    (
+        37.5,
+        "Moose ",
+        "The Gentle Giant ",
+        "You're peaceful, steady, and always yourself. "
+        "You’re never swayed or bothered by anybody, and you move through life at your own pace. "
+        "You know what you like, how to enjoy the little things in life, and how take care of yourself. "
+        "You’re very self-sufficient and people often gravitate towards you for safety and advice. "
+        "You’re often seen as easygoing and always fun to be around. "
+    ),
+    (
+        50.0,
+        "Canada Lynx ",
+        "The Strategist ",
+        "You’re incredibly driven and adaptable. "
+        "No matter the predicament, people can always rely on you to figure it out, and help them in turn. "
+        "You’re a problem solver and go-getter, never giving up on whatever struggle befalls you. "
+        "While you enjoy your alone time, you’ll never say no to a night out with the right friends. "
+        "You’re a real fighter and people respect your ambition. "
+    ),
+    (
+        62.5,
+        "Red Fox ",
+        "The Comedian ",
+        "You’re a very curious and quick-witted person who is not afraid of social interaction. "
+        "People love to have you around because you always keep things fun and interesting. "
+        "When problems arise, you’re always the first to chime in with a unique solution or clever shortcut that more often than not perfectly solves the issue. "
+        "You’re a real comedian and your quips always get the whole table laughing. "
+        "You’re the life of the party and people think you rock! "
+    ),
+    (
+        75.0,
+        "Gray Wolf ",
+        "The Leader ",
+        "You’re a protective, strong and charismatic person who’s natural born leader. "
+        "From group projects to trips with your friends, you’re always the one in charge and your peers know they can always count on you for whatever. "
+        "You’re always the one checking in on your friends and making sure they are doing alright, and though they may not say it they appreciate it dearly. "
+        "People trust your instinct because you always have the wellbeing of others in mind and never leave anybody behind! "
+    ),
+    (
+        87.5,
+        "Grizzly Bear ",
+        "The Protector ",
+        "You’re a very confident, strong willed, and unapologetically outgoing person. You make your presence known in every room you walk into, and you’re never afraid to speak your mind! "
+        "You tackle deadlines head on and have a real larger than life personality that people gravitate towards. "
+        "You have a big appetite for great food, great times, and great challenges! "
+        "You’re a real scary person to play poker with, because just like life, you always go all in! "
+    ),
+]
+
+
+def get_animal_result(percentage):
+    for upper_limit, animal, title, flavour_text in ANIMAL_RESULTS:
+        if percentage < upper_limit:
+            return animal, title, flavour_text
+    return (
+        "Orca",
+        "The True Extrovert",
+        "You’re a real rockstar of a person who’s always on some sort of crazy adventure!"
+        "In any sort of crowd, no matter where you’re always in the centre making friends!"
+        "You never say no to a good time, and everybody wants to have you around."
+        "Socially you’re not just riding the wave, you’re making it!"
+    )
+
 
 # Calculation Section
 def calculate_total_score(tf_result, likert_result, favourite_result):
 
     # Get scores from each section
-
     tf_score, tf_min, tf_max = tf_result
-
     likert_score, likert_min, likert_max = likert_result
-
     favourite_score, favourite_min, favourite_max = favourite_result
 
     # Calculate total earned points
@@ -295,11 +375,13 @@ def calculate_total_score(tf_result, likert_result, favourite_result):
 
     # Calculate minimum and maximum possible points
     minimum_score = tf_min + likert_min + favourite_min
-
     maximum_score = tf_max + likert_max + favourite_max
 
-    # Calculate overall percentage
-    percentage = ((total_score - minimum_score)/ (maximum_score - minimum_score)) * 100
+    # Calculate overall percentage (with zero-division check)
+    if maximum_score == minimum_score:
+        percentage = 0.0
+    else:
+        percentage = ((total_score - minimum_score) / (maximum_score - minimum_score)) * 100
 
     # Display final results
     print("\n========== FINAL RESULTS ==========")
@@ -315,9 +397,21 @@ def calculate_total_score(tf_result, likert_result, favourite_result):
     print("Maximum Possible Score:", maximum_score)
 
     print("Overall Percentage:", round(percentage, 2), "%")
+    print(f"\nYour Canadian Animal: {animal} — {title}")
+    print(flavour_text)
 
     print("===================================")
 
     return total_score, percentage
 
+# Test Block for if groupmates code sections are broken
+if __name__ == "__main__":
+    print("--- TEST 1: LOW SCORE (Beaver) ---")
+    calculate_total_score((3, 3, 6), (3, 3, 12), (4, 3, 12))
+
+    print("\n--- TEST 2: MID SCORE (Canada Lynx / Red Fox) ---")
+    calculate_total_score((9, 6, 12), (15, 6, 24), (16, 6, 24))
+
+    print("\n--- TEST 3: HIGH SCORE (Orca) ---")
+    calculate_total_score((19, 10, 20), (38, 10, 40), (39, 10, 40))
 
