@@ -1,6 +1,6 @@
 # Canadian-Animal-Questionnaire (COMP 1110)
 
-A branching Python personality quiz that matches a user to one of 8 Canadian animals using three question types and a normalized `0%–100%` score.
+This project details our branching Python personality quiz that matches a user to one of 8 Canadian animals using three question types and a normalized `0%–100%` score.
 
 ## Team Contributions & Each of the Functions we've made
 
