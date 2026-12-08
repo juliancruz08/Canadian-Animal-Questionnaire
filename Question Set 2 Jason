@@ -35,40 +35,31 @@ def run_likert_section():
                            
     print("\nSubset A points:", score_A)
          
-    if score_A>= 9: 
-        print("points exceeded!")
+    if score_A >= 6: 
         print(" Moderately Social Questions Unlocked!")
+        quesstions_asked += 3
                
-        score_B += ask_question("Heavy course loads and deadlines motivate you rather than stressing you out (A)")
-        score_B += ask_question("When something doesn’t go to plan you get frustrated and upset (A)")
-        score_B += ask_question("After an argument/fight, you immediately work things out and forgive/apologize (L)")
+        score_B += ask_question("Heavy course loads and deadlines motivate you rather than stressing you out (A)", "A")
+        score_B += ask_question("When something doesn’t go to plan you get frustrated and upset (A)", "A", True)
+        score_B += ask_question("After an argument/fight, you immediately work things out and forgive/apologize (L)", "L")
                
-        print("\nTotal points:", score_B)
+        print("\nSubset B points:", score_B)
                
         if score_B >= 9:
+            print("Final stage unlocked! Extrovert Questions Unlocked!")
+            questions_asked += 4
                
-            print("Final stage!")
-            print("You are extroverted")
                
+            score_C += ask_question("When you have a good idea, you immediately tell your peers/friends (A)", "A")
+            score_C += ask_question("A fast paced and busy day makes you feel alive rather than stressed and drained (A)", "A")
+            score_C += ask_question("In a tough situation, you stay positive rather than shutting down (A)", "A")
+            score_C += ask_question("You tend to lead group projects and assignments (L)", "L")
                
-            score_C += ask_question("When you have a good idea, you immediately tell your peers/friends (A)")
-           
-               
-            score_C += ask_question("A fast paced and busy day makes you feel alive rather than stressed and drained (A)")
-                                     
-           
-            score_C += ask_question("In a tough situation, you stay positive rather than shutting down (A)")
-               
-         
-            score_C += ask_question("You tend to lead group projects and assignments (L) ")
-               
-        print("\ntTotal points:", score_C)  
-       
-        if score_C >=12:
-            personality = "Extroverted"
-      
-        else:
-            personality = "Moderately Social"
-    else: 
-         personsality= "Introverted"
-               
+            print("\ntSubset C points:", score_C)  
+    total_points = score_A + score_B = score_C
+    min_possible = questions_asked * 1
+    max_possible = questions_asked * 4
+
+    return total_points, min_possible, max_possible
+        
+# Test block for if any groupmates sections break
