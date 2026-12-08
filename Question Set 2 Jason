@@ -1,12 +1,11 @@
-def questions_asked(question, question_type):
-    print(question)
+def questions_asked(question, question_type, reverse=False):
+    print(f"\n{question})
     
-    if question_type== 'A':
+    if question_type== "A":
         print("1. Strongly Disagree")
         print("2. Disagree")
         print("3. Agree")
         print("4. Strongly Agree")
-        
     elif question_type== "L":
         print("1. Very Unlikely")
         print("2. Unlikely")
@@ -14,51 +13,34 @@ def questions_asked(question, question_type):
         print("4. Very likely")
         
     while True:
-        answer = input( "Enter answer 1-4): ")
-        if answer== "1":
-            return 1
-        elif answer == "2":
-            return 2
-        elif answer == "3":
-            return 3
-        elif answer == "4":
-            return 4
+        answer = input( "Enter answer 1-4): ").strip()
+        if answer in ("1", "3", "4"):
+            points = int(answer)
+            return (5 - points) if reverse else points
         else:
-            print ("Answer is invalid. Select between range.")
+            print("Answer is invalid, Select between 1 and 4.")
             
-            
-    def scores():
-        score_A= 0
-        score_B= 0
-        score_C= 0
+def run_likert_section():
+    score_A= 0
+    score_B= 0
+    score_C= 0
+    questions_asked = 3 # Always asks the first 3 questions       
+    
+    print("\n--- Section 2: Likert Questions ---")
+    print("Select answer on likelihood (L), and agreement on the question (A) from 1-4")
         
-    
-    print(" Section 2: Likert Questions")
-    print(" Select answer on likelihood, and agreement on the question")
-    print( "Question range from 1-4")
-    
-    
-    score_A += ask_question("1.You would rather read the instructions twice than jump in and figure it out (A)")
-   
-    score_A += ask_question("2.You trust your “gut instinct” when making big, or serious decisions (A)")
-                            
-    score_A += ask_question("3.You often narrate your thoughts aloud to yourself when alone (L)")                      
+    score_A += ask_question("1.You would rather read the instructions twice than jump in and figure it out (A)", "A", True)
+    score_A += ask_question("2.You trust your “gut instinct” when making big, or serious decisions (A)", "A")                     
+    score_A += ask_question("3.You often narrate your thoughts aloud to yourself when alone (L)", "L")                      
                            
-    print("\nTotal points:, score_A")
+    print("\nSubset A points:", score_A)
          
     if score_A>= 9: 
-         
         print("points exceeded!")
         print(" Moderately Social Questions Unlocked!")
                
         score_B += ask_question("Heavy course loads and deadlines motivate you rather than stressing you out (A)")
-               
-     
-         
         score_B += ask_question("When something doesn’t go to plan you get frustrated and upset (A)")
-               
-               
-        
         score_B += ask_question("After an argument/fight, you immediately work things out and forgive/apologize (L)")
                
         print("\nTotal points:", score_B)
