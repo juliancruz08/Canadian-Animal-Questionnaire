@@ -2,7 +2,7 @@
 
 A branching Python personality quiz that matches a user to one of 8 Canadian animals using three question types and a normalized `0%–100%` score.
 
-## Team Contributions & Functions
+## Team Contributions & Each of the Functions we've made
 
 ### Julian Cruz (`QUESTION SET 3 Julian` & `mainproject.py`)
 1. `ask_favourite_question(question_text, weighted_options)` — Shuffles the 4 weighted choices, validates `1–4` input in a `while` loop, and returns the selected points.
