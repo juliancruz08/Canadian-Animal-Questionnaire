@@ -63,3 +63,7 @@ def run_likert_section():
     return total_points, min_possible, max_possible
         
 # Test block for if any groupmates sections break
+if __name__ == "__main__":
+  score, min_pts, max_pts = run_likert_section()
+  percent = round(((score - min_pts) / (max_pts - min_pts)) * 100, 1)
+  print(f"\nSection 2 Test Result: {score}/{max_pts} pts ({percent}%)")
