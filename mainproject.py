@@ -67,7 +67,75 @@ if __name__ == "__main__":
 
 
 # JASON SECTION 2
+def ask_question(question, question_type, reverse=False):
+    print(f"\n{question})
+    
+    if question_type== "A":
+        print("1. Strongly Disagree")
+        print("2. Disagree")
+        print("3. Agree")
+        print("4. Strongly Agree")
+    elif question_type== "L":
+        print("1. Very Unlikely")
+        print("2. Unlikely")
+        print("3. Likely")
+        print("4. Very likely")
+        
+    while True:
+        answer = input( "Enter answer 1-4): ").strip()
+        if answer in ("1", "2", "3", "4"):
+            points = int(answer)
+            return (5 - points) if reverse else points
+        else:
+            print("Answer is invalid, Select between 1 and 4.")
+            
+def run_likert_section():
+    score_A= 0
+    score_B= 0
+    score_C= 0
+    questions_asked = 3 # Always asks the first 3 questions       
+    
+    print("\n--- Section 2: Likert Questions ---")
+    print("Select answer on likelihood (L), and agreement on the question (A) from 1-4")
+        
+    score_A += ask_question("1.You would rather read the instructions twice than jump in and figure it out (A)", "A", True)
+    score_A += ask_question("2.You trust your “gut instinct” when making big, or serious decisions (A)", "A")                     
+    score_A += ask_question("3.You often narrate your thoughts aloud to yourself when alone (L)", "L")                      
+                           
+    print("\nSubset A points:", score_A)
+         
+    if score_A >= 6: 
+        print(" Moderately Social Questions Unlocked!")
+        questions_asked += 3
+               
+        score_B += ask_question("Heavy course loads and deadlines motivate you rather than stressing you out (A)", "A")
+        score_B += ask_question("When something doesn’t go to plan you get frustrated and upset (A)", "A", True)
+        score_B += ask_question("After an argument/fight, you immediately work things out and forgive/apologize (L)", "L")
+               
+        print("\nSubset B points:", score_B)
+               
+        if score_B >= 9:
+            print("Final stage unlocked! Extrovert Questions Unlocked!")
+            questions_asked += 4
+               
+               
+            score_C += ask_question("When you have a good idea, you immediately tell your peers/friends (A)", "A")
+            score_C += ask_question("A fast paced and busy day makes you feel alive rather than stressed and drained (A)", "A")
+            score_C += ask_question("In a tough situation, you stay positive rather than shutting down (A)", "A")
+            score_C += ask_question("You tend to lead group projects and assignments (L)", "L")
+               
+            print("\nSubset C points:", score_C)  
+    total_points = score_A + score_B + score_C
+    min_possible = questions_asked * 1
+    max_possible = questions_asked * 4
 
+    return total_points, min_possible, max_possible
+        
+# Test block for if any groupmates sections break
+if __name__ == "__main__":
+  score, min_pts, max_pts = run_likert_section()
+  percent = round(((score - min_pts) / (max_pts - min_pts)) * 100, 1)
+  print(f"\nSection 2 Test Result: {score}/{max_pts} pts ({percent}%)")
 
 # JULIAN SECTION 3
 import random # This is supposed to shuffle the answer choices randomly
