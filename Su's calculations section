@@ -1,6 +1,4 @@
-
 # Calculation Section
-
 def calculate_total_score(tf_result, likert_result, favourite_result):
 
     # Get scores from each section
