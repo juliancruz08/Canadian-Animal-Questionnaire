@@ -86,11 +86,8 @@ def get_animal_result(percentage):
 def calculate_total_score(tf_result, likert_result, favourite_result):
 
     # Get scores from each section
-
     tf_score, tf_min, tf_max = tf_result
-
     likert_score, likert_min, likert_max = likert_result
-
     favourite_score, favourite_min, favourite_max = favourite_result
 
     # Calculate total earned points
@@ -98,7 +95,6 @@ def calculate_total_score(tf_result, likert_result, favourite_result):
 
     # Calculate minimum and maximum possible points
     minimum_score = tf_min + likert_min + favourite_min
-
     maximum_score = tf_max + likert_max + favourite_max
 
     # Calculate overall percentage
